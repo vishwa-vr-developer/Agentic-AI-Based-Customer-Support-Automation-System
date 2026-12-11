@@ -193,9 +193,9 @@ jobs:
           docker compose --env-file .env.production exec -T proxy nginx -t
           python3 scripts/smoke_test.py --url https://localhost --via-proxy --insecure
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/)" = 301
-          # An unknown host name gets no response at all.
+          # An unknown host name is refused: no response at all, or 421 Misdirected Request.
           code="$(curl -sk -o /dev/null -w '%{http_code}' -H 'Host: other.test' https://localhost/health/live || true)"
-          if [ "$code" != 000 ]; then echo "::error::unknown host got HTTP $code"; exit 1; fi
+          if [ "$code" != 000 ] && [ "$code" != 421 ]; then echo "::error::unknown host got HTTP $code"; exit 1; fi
       - name: Back up, verify and restore into a new database
         run: |
           python3 scripts/db_backup.py --compose backup

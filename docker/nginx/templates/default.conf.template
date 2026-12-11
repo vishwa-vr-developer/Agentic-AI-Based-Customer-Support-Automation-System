@@ -24,8 +24,6 @@ server {
     listen 8443 ssl default_server;
     server_name _;
     ssl_reject_handshake on;
-    # A valid TLS name with a different Host header still reaches this block.
-    return 444;
 }
 
 server {
