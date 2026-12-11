@@ -1,0 +1,11 @@
+# Lint and basic formatting checks:  python scripts/check.py lint
+# Pyflakes (real mistakes) and pycodestyle (layout). No automatic reformatting is applied.
+target-version = "py311"
+line-length = 150
+
+[lint]
+select = ["E", "F", "W"]
+
+[lint.per-file-ignores]
+# Alembic writes these.
+"backend/alembic/versions/*.py" = ["E501", "W291"]

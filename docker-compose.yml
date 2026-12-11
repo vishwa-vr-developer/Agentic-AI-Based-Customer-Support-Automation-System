@@ -1,0 +1,160 @@
+# Production-style stack on one host. Guide: docs/DOCKER_GUIDE.md
+#
+#   python scripts/init_secrets.py
+#   cp .env.production.example .env.production          # then edit it
+#   docker compose --env-file .env.production build
+#   docker compose --env-file .env.production up -d --wait db
+#   docker compose --env-file .env.production run --rm migrate
+#   docker compose --env-file .env.production up -d --wait
+#
+# Only STACK_* variables are interpolated here (see .env.production.example).
+
+name: ${STACK_NAME:-agentic-support}
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-backend: &backend
+  image: agentic-support-backend:${STACK_IMAGE_TAG:-latest}
+  env_file: ${APP_ENV_FILE:-.env.production}
+  environment:
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_NAME: ${STACK_DB_NAME:-support}
+    DB_USER: ${STACK_DB_USER:-support_app}
+    DB_PASSWORD_FILE: /run/secrets/app_db_password
+    SECRET_KEY_FILE: /run/secrets/secret_key
+    GEMINI_API_KEY_FILE: /run/secrets/gemini_api_key
+    TRUSTED_HOSTS: backend,${STACK_SERVER_NAME:-localhost}
+    # Peers are the frontend, the proxy and this host's loopback: believe their
+    # X-Forwarded-For, so sign-in limits apply per browser.
+    FORWARDED_ALLOW_IPS: "*"
+  secrets: [app_db_password, secret_key, gemini_api_key]
+  volumes:
+    - uploads:/app/knowledge_base/uploads
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging: *logging
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      DB_NAME: ${STACK_DB_NAME:-support}
+      DB_USER: ${STACK_DB_USER:-support_app}
+    secrets: [postgres_password, app_db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql # PostgreSQL 18 keeps its data in a subfolder of this
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    networks: [data] # no published port
+    shm_size: 256mb
+    stop_grace_period: 60s
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      # TCP, so the temporary server used during first-time setup does not count as ready.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${DB_USER}" -d "$${DB_NAME}"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging: *logging
+
+  # A deliberate deployment step, never part of `up`:  docker compose run --rm migrate
+  migrate:
+    <<: *backend
+    profiles: [tools]
+    pull_policy: never
+    restart: "no"
+    command: ["python", "/app/scripts/migrate.py"]
+    networks: [data]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  backend:
+    <<: *backend
+    build:
+      context: .
+      target: backend
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    networks: [data, app]
+    ports:
+      - "127.0.0.1:${STACK_BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    image: agentic-support-frontend:${STACK_IMAGE_TAG:-latest}
+    build:
+      context: .
+      target: frontend
+    restart: unless-stopped
+    init: true
+    environment:
+      BACKEND_API_URL: http://backend:8000
+    networks: [app]
+    ports:
+      - "127.0.0.1:${STACK_FRONTEND_PORT:-8501}:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    logging: *logging
+
+  # HTTPS in front of both. Needs certificates:  docker compose --profile https up -d
+  proxy:
+    image: nginxinc/nginx-unprivileged:1.30-alpine
+    profiles: [https]
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: ${STACK_SERVER_NAME:-localhost}
+      NGINX_ENVSUBST_FILTER: SERVER_NAME
+    volumes:
+      - ./docker/nginx/templates:/etc/nginx/templates:ro
+      - ${STACK_TLS_DIR:-./certs}:/etc/nginx/certs:ro
+      - ${STACK_ACME_DIR:-./certs/acme}:/var/www/acme:ro
+    networks: [app]
+    ports:
+      - "${STACK_HTTP_PORT:-80}:8080"
+      - "${STACK_HTTPS_PORT:-443}:8443"
+    depends_on:
+      frontend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    logging: *logging
+
+networks:
+  data:
+    internal: true # the database has no route in or out
+  app: {}
+
+volumes:
+  pgdata:
+  uploads:
+
+secrets:
+  postgres_password:
+    file: ${STACK_SECRETS_DIR:-./secrets}/postgres_password
+  app_db_password:
+    file: ${STACK_SECRETS_DIR:-./secrets}/app_db_password
+  secret_key:
+    file: ${STACK_SECRETS_DIR:-./secrets}/secret_key
+  gemini_api_key:
+    file: ${STACK_SECRETS_DIR:-./secrets}/gemini_api_key

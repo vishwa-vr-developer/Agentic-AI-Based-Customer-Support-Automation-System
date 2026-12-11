@@ -1,0 +1,27 @@
+[server]
+# Local development only: there is no TLS.
+address = "127.0.0.1"
+port = 8501
+headless = true
+# Megabytes. Keep in step with the backend's RAG_MAX_FILE_MB.
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Never show stack traces to users.
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#eef2f7"
+textColor = "#0f172a"
+baseRadius = "medium"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#ffffff"

@@ -1,0 +1,39 @@
+# What the API image installs (versions are pinned by constraints.txt).
+# Python 3.11+ required (developed and verified on Python 3.13).
+
+# --- Backend framework ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+# Form and file-upload parsing (sign-in form, knowledge-base uploads)
+python-multipart>=0.0.18,<1.0
+
+# --- Authentication ---
+argon2-cffi>=23.0,<26.0
+PyJWT>=2.9,<3.0
+
+# --- Multi-agent orchestration (LangGraph) ---
+langgraph>=1.0,<2.0
+# Persistent conversation checkpoints and human-in-the-loop resume
+langgraph-checkpoint-postgres>=3.0,<4.0
+
+# --- LangChain (RAG framework) and Google Gemini integration ---
+langchain>=1.0,<2.0
+langchain-core>=1.0,<2.0
+google-genai>=2.0,<4.0
+langchain-google-genai>=3.0,<5.0
+langchain-text-splitters>=1.0,<2.0
+
+# --- PostgreSQL + pgvector ---
+sqlalchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+psycopg[binary,pool]>=3.2,<4.0
+pgvector>=0.4,<1.0
+
+# --- Validation and configuration ---
+pydantic>=2.8,<3.0
+pydantic-settings>=2.4,<3.0
+python-dotenv>=1.0,<2.0
+
+# --- Document processing (knowledge base ingestion) ---
+pypdf>=5.0,<8.0
+python-docx>=1.1,<2.0

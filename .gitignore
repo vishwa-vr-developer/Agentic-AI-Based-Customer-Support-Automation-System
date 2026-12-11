@@ -1,0 +1,47 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+!.env.production.example
+secrets/
+certs/
+*.pem
+*.key
+backups/
+*.dump
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit
+**/.streamlit/secrets.toml
+
+# Logs and local data
+*.log
+logs/
+pgdata/
+
+# Uploaded knowledge base documents (keep the folder, not the contents)
+knowledge_base/*
+!knowledge_base/.gitkeep
+# Fictional sample documents are part of the project
+!knowledge_base/sample_documents/
+!knowledge_base/sample_documents/**

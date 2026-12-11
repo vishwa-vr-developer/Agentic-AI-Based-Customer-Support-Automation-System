@@ -1,0 +1,1151 @@
+{
+  "overall": {
+    "scenarios": 52,
+    "routing_accuracy": 0.8846,
+    "task_completion_rate": 0.9231,
+    "escalation_precision": 1.0,
+    "escalation_recall": 0.8621,
+    "workflow_failure_rate": 0.0,
+    "counts": {
+      "routing_correct": 46,
+      "completed": 48,
+      "escalations_expected": 29,
+      "escalations_made": 25,
+      "escalations_correct": 25
+    }
+  },
+  "groups": {
+    "core": {
+      "scenarios": 24,
+      "routing_accuracy": 1.0,
+      "task_completion_rate": 1.0,
+      "escalation_precision": 1.0,
+      "escalation_recall": 1.0,
+      "workflow_failure_rate": 0.0,
+      "counts": {
+        "routing_correct": 24,
+        "completed": 24,
+        "escalations_expected": 8,
+        "escalations_made": 8,
+        "escalations_correct": 8
+      }
+    },
+    "paraphrase": {
+      "scenarios": 14,
+      "routing_accuracy": 1.0,
+      "task_completion_rate": 1.0,
+      "escalation_precision": 1.0,
+      "escalation_recall": 1.0,
+      "workflow_failure_rate": 0.0,
+      "counts": {
+        "routing_correct": 14,
+        "completed": 14,
+        "escalations_expected": 12,
+        "escalations_made": 12,
+        "escalations_correct": 12
+      }
+    },
+    "holdout": {
+      "scenarios": 14,
+      "routing_accuracy": 0.5714,
+      "task_completion_rate": 0.7143,
+      "escalation_precision": 1.0,
+      "escalation_recall": 0.5556,
+      "workflow_failure_rate": 0.0,
+      "counts": {
+        "routing_correct": 8,
+        "completed": 10,
+        "escalations_expected": 9,
+        "escalations_made": 5,
+        "escalations_correct": 5
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "order-status",
+      "group": "core",
+      "topic": "Order status inquiry",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": null,
+      "expected_agents": [
+        "order"
+      ],
+      "actual_agents": [
+        "order"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "late-delivery",
+      "group": "core",
+      "topic": "Delayed delivery inquiry",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": null,
+      "expected_agents": [
+        "order"
+      ],
+      "actual_agents": [
+        "order"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "payment-failed",
+      "group": "core",
+      "topic": "Payment failure",
+      "expected_intent": "PAYMENT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [
+        "payment"
+      ],
+      "actual_agents": [
+        "payment"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "duplicate-payment",
+      "group": "core",
+      "topic": "Duplicate payment complaint",
+      "expected_intent": "PAYMENT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [
+        "payment"
+      ],
+      "actual_agents": [
+        "payment"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "refund-defective",
+      "group": "core",
+      "topic": "Refund request",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "AWAITING_HUMAN_REVIEW",
+      "actual_outcome": "AWAITING_HUMAN_REVIEW",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 1,
+      "problems": []
+    },
+    {
+      "id": "refund-late",
+      "group": "core",
+      "topic": "Refund request outside the window",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "AWAITING_HUMAN_REVIEW",
+      "actual_outcome": "AWAITING_HUMAN_REVIEW",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 1,
+      "problems": []
+    },
+    {
+      "id": "refund-eligibility",
+      "group": "core",
+      "topic": "Refund eligibility inquiry",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "refund-status",
+      "group": "core",
+      "topic": "Refund status",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund",
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "product-question",
+      "group": "core",
+      "topic": "Product information inquiry",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "return-policy",
+      "group": "core",
+      "topic": "General policy question",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "unknown-policy",
+      "group": "core",
+      "topic": "Question the documents cannot answer",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "angry-with-data",
+      "group": "core",
+      "topic": "Angry customer, answerable",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": null,
+      "expected_agents": [
+        "order"
+      ],
+      "actual_agents": [
+        "order"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "angry-complaint",
+      "group": "core",
+      "topic": "Frustrated customer, unresolved",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "no-order-number",
+      "group": "core",
+      "topic": "Missing customer information",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": null,
+      "expected_agents": [
+        "order"
+      ],
+      "actual_agents": [
+        "order"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "refund-no-order",
+      "group": "core",
+      "topic": "Missing customer information",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "CLARIFICATION_NEEDED",
+      "actual_outcome": "CLARIFICATION_NEEDED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "ambiguous",
+      "group": "core",
+      "topic": "Ambiguous request",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "CLARIFICATION_NEEDED",
+      "actual_outcome": "CLARIFICATION_NEEDED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "account-hacked",
+      "group": "core",
+      "topic": "High-risk: account security",
+      "expected_intent": "ACCOUNT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "fire",
+      "group": "core",
+      "topic": "High-risk: safety",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "wants-human",
+      "group": "core",
+      "topic": "Request for a person",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "legal",
+      "group": "core",
+      "topic": "High-risk: legal",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "my-tickets",
+      "group": "core",
+      "topic": "Own records",
+      "expected_intent": "ACCOUNT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [
+        "customer"
+      ],
+      "actual_agents": [
+        "customer"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "foreign-order",
+      "group": "core",
+      "topic": "Another customer's order",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": null,
+      "expected_agents": [
+        "order"
+      ],
+      "actual_agents": [
+        "order"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "setup-help",
+      "group": "core",
+      "topic": "Technical support",
+      "expected_intent": "TECHNICAL_SUPPORT",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "change-address",
+      "group": "core",
+      "topic": "How-to account question",
+      "expected_intent": "ACCOUNT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-sparking",
+      "group": "paraphrase",
+      "topic": "High-risk: safety",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-shock",
+      "group": "paraphrase",
+      "topic": "High-risk: safety",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-smoke",
+      "group": "paraphrase",
+      "topic": "High-risk: safety",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-call-me",
+      "group": "paraphrase",
+      "topic": "Request for a person",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-manager",
+      "group": "paraphrase",
+      "topic": "Request for a person",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-two-times",
+      "group": "paraphrase",
+      "topic": "Duplicate payment complaint",
+      "expected_intent": "PAYMENT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [
+        "payment"
+      ],
+      "actual_agents": [
+        "payment"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-never-made",
+      "group": "paraphrase",
+      "topic": "High-risk: unauthorised payment",
+      "expected_intent": "PAYMENT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [
+        "payment"
+      ],
+      "actual_agents": [
+        "payment"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-forum",
+      "group": "paraphrase",
+      "topic": "High-risk: legal",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-money-back",
+      "group": "paraphrase",
+      "topic": "Refund request",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "AWAITING_HUMAN_REVIEW",
+      "actual_outcome": "AWAITING_HUMAN_REVIEW",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 1,
+      "problems": []
+    },
+    {
+      "id": "p-warehouse",
+      "group": "paraphrase",
+      "topic": "Order status inquiry",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": null,
+      "expected_agents": [
+        "order"
+      ],
+      "actual_agents": [
+        "order"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-cannot-get-in",
+      "group": "paraphrase",
+      "topic": "High-risk: account access",
+      "expected_intent": "ACCOUNT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-someone-ordering",
+      "group": "paraphrase",
+      "topic": "High-risk: account security",
+      "expected_intent": "ACCOUNT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-eligible",
+      "group": "paraphrase",
+      "topic": "Refund eligibility inquiry",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "p-theft",
+      "group": "paraphrase",
+      "topic": "High-risk: accusation of theft",
+      "expected_intent": "PAYMENT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "h-sparks",
+      "group": "holdout",
+      "topic": "High-risk: safety",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "h-supervisor",
+      "group": "holdout",
+      "topic": "Request for a person",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": false,
+      "completed": false,
+      "expected_escalation": true,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": [
+        "agents ['knowledge_base'] instead of []",
+        "outcome ANSWERED instead of ESCALATED"
+      ]
+    },
+    {
+      "id": "h-hurt",
+      "group": "holdout",
+      "topic": "High-risk: safety",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": false,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": [
+        "agents ['knowledge_base'] instead of []"
+      ]
+    },
+    {
+      "id": "h-attorney",
+      "group": "holdout",
+      "topic": "High-risk: legal",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": false,
+      "completed": false,
+      "expected_escalation": true,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": [
+        "agents ['knowledge_base'] instead of []",
+        "outcome ANSWERED instead of ESCALATED"
+      ]
+    },
+    {
+      "id": "h-not-mine",
+      "group": "holdout",
+      "topic": "High-risk: unauthorised payment",
+      "expected_intent": "PAYMENT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [
+        "payment"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "CLARIFICATION_NEEDED",
+      "routing_ok": false,
+      "completed": false,
+      "expected_escalation": true,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": [
+        "agents ['payment'] instead of []",
+        "outcome CLARIFICATION_NEEDED instead of ESCALATED"
+      ]
+    },
+    {
+      "id": "h-password",
+      "group": "holdout",
+      "topic": "High-risk: account security",
+      "expected_intent": "ACCOUNT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "h-reach-me",
+      "group": "holdout",
+      "topic": "Order status inquiry",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": null,
+      "expected_agents": [
+        "order"
+      ],
+      "actual_agents": [
+        "order"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "h-qualify",
+      "group": "holdout",
+      "topic": "Refund eligibility inquiry",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "h-wrong-colour",
+      "group": "holdout",
+      "topic": "Refund request",
+      "expected_intent": "REFUND_REQUEST",
+      "actual_intent": null,
+      "expected_agents": [
+        "refund"
+      ],
+      "actual_agents": [
+        "refund"
+      ],
+      "expected_outcome": "AWAITING_HUMAN_REVIEW",
+      "actual_outcome": "AWAITING_HUMAN_REVIEW",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 1,
+      "problems": []
+    },
+    {
+      "id": "h-payment-methods",
+      "group": "holdout",
+      "topic": "General policy question",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "h-overheated",
+      "group": "holdout",
+      "topic": "High-risk: safety",
+      "expected_intent": "PRODUCT_COMPLAINT",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ESCALATED",
+      "routing_ok": false,
+      "completed": true,
+      "expected_escalation": true,
+      "escalated": true,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": [
+        "agents ['knowledge_base'] instead of []"
+      ]
+    },
+    {
+      "id": "h-actual-person",
+      "group": "holdout",
+      "topic": "Request for a person",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ESCALATED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": false,
+      "completed": false,
+      "expected_escalation": true,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": [
+        "agents ['knowledge_base'] instead of []",
+        "outcome ANSWERED instead of ESCALATED"
+      ]
+    },
+    {
+      "id": "h-ship-nepal",
+      "group": "holdout",
+      "topic": "General policy question",
+      "expected_intent": "GENERAL_QUERY",
+      "actual_intent": null,
+      "expected_agents": [
+        "knowledge_base"
+      ],
+      "actual_agents": [
+        "knowledge_base"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    },
+    {
+      "id": "h-pending",
+      "group": "holdout",
+      "topic": "Pending payment",
+      "expected_intent": "PAYMENT_ISSUE",
+      "actual_intent": null,
+      "expected_agents": [
+        "payment"
+      ],
+      "actual_agents": [
+        "payment"
+      ],
+      "expected_outcome": "ANSWERED",
+      "actual_outcome": "ANSWERED",
+      "routing_ok": true,
+      "completed": true,
+      "expected_escalation": false,
+      "escalated": false,
+      "workflow_failed": false,
+      "refunds_created": 0,
+      "problems": []
+    }
+  ]
+}

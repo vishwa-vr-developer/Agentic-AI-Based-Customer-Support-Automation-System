@@ -1,0 +1,11 @@
+# Agentic AI-Based Customer Support Automation System: development environment.
+# Backend, frontend and tests. Images install only the *-runtime.txt files.
+-r requirements-runtime.txt
+-r ../frontend/requirements.txt
+
+# --- HTTP client (FastAPI test client) ---
+httpx>=0.27,<1.0
+
+# --- Testing ---
+pytest>=8.0,<10.0
+pytest-mock>=3.12,<4.0

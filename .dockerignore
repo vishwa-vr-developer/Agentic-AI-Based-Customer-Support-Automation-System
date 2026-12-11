@@ -1,0 +1,31 @@
+# Nothing is sent to the build unless listed, so .env files, secrets, certificates,
+# backups, uploads and virtual environments cannot end up in an image.
+*
+
+!backend/app
+!backend/alembic
+!backend/alembic.ini
+!backend/requirements-runtime.txt
+!backend/constraints.txt
+!frontend/app.py
+!frontend/config.py
+!frontend/navigation.py
+!frontend/api
+!frontend/auth
+!frontend/components
+!frontend/styles
+!frontend/utils
+!frontend/views
+!frontend/.streamlit/config.toml
+!frontend/requirements-runtime.txt
+!scripts/migrate.py
+!scripts/setup_checkpointer.py
+!scripts/manage_users.py
+!scripts/seed_database.py
+!scripts/ingest_documents.py
+!knowledge_base/sample_documents
+
+**/__pycache__
+**/*.py[cod]
+**/.env*
+**/secrets.toml

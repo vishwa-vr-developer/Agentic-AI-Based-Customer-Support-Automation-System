@@ -1,0 +1,68 @@
+# TEMPLATE: no hosting is configured, and this has never been run. It deploys to one
+# Linux server with Docker, over SSH. Setup: docs/CI_CD_GUIDE.md.
+#
+# Required in the repository's "production" environment (add reviewers there to require
+# approval before it runs):
+#   secrets    DEPLOY_HOST  DEPLOY_USER  DEPLOY_SSH_KEY  DEPLOY_KNOWN_HOSTS
+#   variables  DEPLOY_PATH  (the repository checkout on the server)
+name: Deploy
+
+on:
+  workflow_dispatch: # only ever started by a person
+    inputs:
+      ref:
+        description: Tag or commit to deploy
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 30
+    env:
+      REF: ${{ inputs.ref }}
+      HOST: ${{ secrets.DEPLOY_HOST }}
+      REMOTE_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+    steps:
+      - name: Check the input and the configuration
+        run: |
+          if ! [[ "$REF" =~ ^[A-Za-z0-9._/-]+$ ]]; then echo "Invalid ref"; exit 1; fi
+          if ! [[ "$DEPLOY_PATH" =~ ^/[A-Za-z0-9._/-]+$ ]]; then echo "Set the DEPLOY_PATH variable"; exit 1; fi
+          if [ -z "$HOST" ] || [ -z "$REMOTE_USER" ]; then echo "Set the DEPLOY_* secrets"; exit 1; fi
+      - name: Prepare SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "$KEY" > ~/.ssh/deploy)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Back up, migrate and start
+        run: |
+          ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes "$REMOTE_USER@$HOST" \
+            bash -s -- "$DEPLOY_PATH" "$REF" <<'REMOTE'
+          set -euo pipefail
+          compose() { docker compose --env-file .env.production "$@"; }
+          deploy() {
+            cd "$1"
+            git fetch --tags --prune origin
+            git checkout --detach "$2"
+            profiles=()
+            if [ -f certs/fullchain.pem ]; then profiles=(--profile https); fi
+            compose build
+            compose up -d --wait db
+            python3 scripts/db_backup.py --compose backup   # before the schema changes
+            compose run --rm -T migrate
+            compose "${profiles[@]}" up -d --wait
+            python3 scripts/smoke_test.py
+          }
+          deploy "$@" < /dev/null  # commands must not read this script from stdin
+          REMOTE

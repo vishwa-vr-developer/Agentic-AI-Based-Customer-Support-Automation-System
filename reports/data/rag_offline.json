@@ -1,0 +1,51 @@
+{
+  "embeddings": "lexical stand-in",
+  "threshold": 0.2,
+  "chunks": 32,
+  "k1": {
+    "k": 1,
+    "answerable_cases": 26,
+    "precision": 0.9230769230769231,
+    "recall": 0.9230769230769231,
+    "mean_reciprocal_rank": 0.9230769230769231,
+    "hit_rate": 0.9230769230769231,
+    "no_context_accuracy": 0.6666666666666666,
+    "context_relevance": 0.9230769230769231,
+    "latency_ms_median": 29.77,
+    "latency_ms_p95": 37.44,
+    "misses": [
+      "Can the speaker be used in the rain?",
+      "How is a cash on delivery order refunded?"
+    ]
+  },
+  "k3": {
+    "k": 3,
+    "answerable_cases": 26,
+    "precision": 0.5384615384615384,
+    "recall": 0.9615384615384616,
+    "mean_reciprocal_rank": 0.9423076923076923,
+    "hit_rate": 0.9615384615384616,
+    "no_context_accuracy": 0.6666666666666666,
+    "context_relevance": 0.7307692307692307,
+    "latency_ms_median": 36.09,
+    "latency_ms_p95": 43.84,
+    "misses": [
+      "Can the speaker be used in the rain?"
+    ]
+  },
+  "k5": {
+    "k": 5,
+    "answerable_cases": 26,
+    "precision": 0.4076923076923077,
+    "recall": 0.9615384615384616,
+    "mean_reciprocal_rank": 0.9423076923076923,
+    "hit_rate": 0.9615384615384616,
+    "no_context_accuracy": 0.6666666666666666,
+    "context_relevance": 0.6961538461538461,
+    "latency_ms_median": 37.02,
+    "latency_ms_p95": 43.26,
+    "misses": [
+      "Can the speaker be used in the rain?"
+    ]
+  }
+}
