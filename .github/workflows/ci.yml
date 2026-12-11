@@ -183,6 +183,8 @@ jobs:
         run: python3 scripts/smoke_test.py --write
       - name: HTTPS proxy with a throwaway certificate
         run: |
+          # Name the failing command in the run summary.
+          trap 'echo "::error::failed: $BASH_COMMAND"' ERR
           mkdir -p certs/acme
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
             -addext "subjectAltName=DNS:localhost" -keyout certs/privkey.pem -out certs/fullchain.pem

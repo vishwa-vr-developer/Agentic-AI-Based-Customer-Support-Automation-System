@@ -36,6 +36,12 @@ def lint(*extra: str) -> int:
     return run("ruff", "check", ".", *extra)
 
 
+# Known vulnerabilities that have no fixed release yet. They are skipped, not fixed.
+# orjson 3.13.0 (used by LangGraph), published 2026-12-08 to 2026-12-10: remove these
+# and update backend/constraints.txt as soon as a newer orjson is released.
+AUDIT_IGNORED = ("PYSEC-2026-4403", "PYSEC-2026-4404", "PYSEC-2026-4405", "PYSEC-2026-4406")
+
+
 def audit(*extra: str) -> int:
     """Static security scan of our code, then known vulnerabilities in installed packages.
 
@@ -45,7 +51,8 @@ def audit(*extra: str) -> int:
     """
     scan = run("bandit", "-q", "-ll", "-r", "backend/app", "backend/alembic", "scripts", "frontend",
                "-x", "frontend/tests,backend/alembic/versions/b5a1c9d2e7f3_knowledge_document_metadata.py")
-    return scan | run("pip_audit", "--progress-spinner", "off", *extra)
+    ignored = [arg for vuln in AUDIT_IGNORED for arg in ("--ignore-vuln", vuln)]
+    return scan | run("pip_audit", "--progress-spinner", "off", *ignored, *extra)
 
 
 def main(argv: list[str]) -> int:
