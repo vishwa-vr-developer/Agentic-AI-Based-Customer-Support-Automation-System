@@ -1,8 +1,9 @@
 # Deployment
 
-**Nothing has been deployed.** No server, domain, certificate or cloud account is configured.
-This is the procedure to follow; [final verification](../reports/final_verification.md) says
-what has been tested.
+**Deployed once as a demonstration (2026-12-11):** option B on one AWS EC2 server (t3.small,
+2 GB RAM plus 2 GB swap, Ubuntu 26.04) with fictional data, using an `sslip.io` host name and a
+Let's Encrypt certificate. Backups, monitoring and certificate renewal have not been exercised
+there. [Final verification](../reports/final_verification.md) records the earlier testing.
 
 ## 1. Before real customers
 
@@ -67,8 +68,8 @@ sudo certbot certonly --webroot -w "$PWD/certs/acme" -d support.example.com \
 ```
 
 **Renewal.** The certbot package installs a timer; the saved hook copies the new certificate and
-reloads Nginx. Test with `sudo certbot renew --dry-run`, and monitor the expiry date. This
-procedure has **not been run**.
+reloads Nginx. Test with `sudo certbot renew --dry-run`, and monitor the expiry date. Issuing
+the first certificate this way worked on 2026-12-11; renewal has **not been tested**.
 
 **With your own certificate:** put the full chain and key in `certs/`, set the ownership above.
 

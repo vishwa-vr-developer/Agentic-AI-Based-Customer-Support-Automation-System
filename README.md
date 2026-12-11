@@ -1,8 +1,31 @@
 # Agentic AI-Based Customer Support Automation System
 
-> **Project status (2026-12-08):** all ten phases are implemented. **Not production-proven:** no
-> live Gemini call has been made, the Docker images and CI workflow have never run, and nothing
-> is deployed. What was and was not tested: [final verification](reports/final_verification.md).
+**Live demo:** <https://13.203.76.254.sslip.io> (AWS EC2, fictional data, sign-in required;
+expected to stay online until March 2027 at the latest)
+
+> **Project status (2026-12-11):** deployed with Docker Compose on one AWS EC2 server behind
+> Nginx with a Let's Encrypt certificate; CI passes on GitHub Actions. This is a demonstration,
+> **not production-proven**: no payment provider, no notifications, one backend instance, and
+> English-only escalation keywords. Pre-deployment testing:
+> [final verification](reports/final_verification.md).
+
+## Screenshots
+
+**Customer asks for a refund: the assistant records the request and waits for a person**
+
+![AI support chat with a refund request submitted for review](docs/screenshots/chat-refund-request.png)
+
+**A staff member reviews the case and decides**
+
+![Human approval screen with the refund details and confirmation](docs/screenshots/staff-approval.png)
+
+**The decision is recorded and the paused conversation resumes**
+
+![Confirmation that the ticket was approved](docs/screenshots/approval-recorded.png)
+
+**Customer dashboard**
+
+![Customer dashboard with orders, tickets and profile](docs/screenshots/customer-dashboard.png)
 
 ## Project Overview
 

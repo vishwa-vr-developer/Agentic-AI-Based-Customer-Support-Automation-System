@@ -2,9 +2,9 @@
 
 Needs a recent Docker Engine or Docker Desktop with Compose v2.
 
-> These files have not been built or run with Docker on the development machine (it has no
-> Docker). The CI workflow builds and runs them; check that it passes before relying on them.
-> See [final verification](../reports/final_verification.md).
+> The development machine has no Docker. The CI workflow builds and runs these files, and they
+> were used for the AWS EC2 demonstration on 2026-12-11. Check that CI passes before relying on
+> a change to them.
 
 ## 1. First start
 
